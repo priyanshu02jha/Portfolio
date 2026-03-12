@@ -105,3 +105,76 @@
     transform: translateY(-2px);
   }
 }
+
+/* 3D Effect Utilities */
+.perspective-container {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+.depth-layer-1 {
+  transform: translateZ(40px);
+  transform-style: preserve-3d;
+}
+
+.depth-layer-2 {
+  transform: translateZ(25px);
+  transform-style: preserve-3d;
+}
+
+.depth-layer-3 {
+  transform: translateZ(12px);
+  transform-style: preserve-3d;
+}
+
+.shine-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: overlay;
+}
+
+.shine-overlay.active {
+  opacity: 1;
+}
+
+@keyframes float-3d {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(-6px) rotateX(1deg) rotateY(-0.5deg);
+  }
+  50% {
+    transform: translateY(-3px) rotateX(-0.5deg) rotateY(1deg);
+  }
+  75% {
+    transform: translateY(-8px) rotateX(0.5deg) rotateY(0.5deg);
+  }
+}
+
+.float-3d {
+  animation: float-3d 8s ease-in-out infinite;
+}
+
+@keyframes shimmer-3d {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.heading-3d {
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.04),
+    0 2px 4px rgba(0,0,0,0.5),
+    0 4px 8px rgba(99,102,241,0.15);
+}

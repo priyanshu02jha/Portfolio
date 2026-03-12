@@ -123,3 +123,145 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ── 3D Keyframe Animations ────────────────────────────── */
+
+@keyframes float-3d {
+  0%, 100% {
+    transform: translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(-18px) translateZ(10px) rotateX(4deg) rotateY(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) translateZ(20px) rotateX(-2deg) rotateY(5deg);
+  }
+  75% {
+    transform: translateY(-22px) translateZ(5px) rotateX(3deg) rotateY(-2deg);
+  }
+}
+
+@keyframes float-3d-reverse {
+  0%, 100% {
+    transform: translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(15px) translateZ(8px) rotateX(-3deg) rotateY(4deg);
+  }
+  50% {
+    transform: translateY(5px) translateZ(15px) rotateX(2deg) rotateY(-5deg);
+  }
+  75% {
+    transform: translateY(20px) translateZ(3px) rotateX(-4deg) rotateY(2deg);
+  }
+}
+
+@keyframes rotate-3d-slow {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg);
+  }
+}
+
+@keyframes pulse-glow-3d {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1) translateZ(0px);
+    filter: blur(0px);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08) translateZ(15px);
+    filter: blur(1px);
+  }
+}
+
+@keyframes orbit-3d {
+  0% {
+    transform: rotateY(0deg) translateX(30px) rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg) translateX(30px) rotateY(-360deg);
+  }
+}
+
+.float-3d {
+  animation: float-3d 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.float-3d-reverse {
+  animation: float-3d-reverse 9s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.rotate-3d-slow {
+  animation: rotate-3d-slow 25s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.pulse-glow-3d {
+  animation: pulse-glow-3d 5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.orbit-3d {
+  animation: orbit-3d 15s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* ── 3D Heading Text Effect ────────────────────────────── */
+
+.heading-3d {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05),
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(99, 102, 241, 0.15),
+    0 8px 16px rgba(99, 102, 241, 0.08);
+  transform-style: preserve-3d;
+}
+
+/* ── Shine Overlay (used by tilt cards) ────────────────── */
+
+.shine-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: overlay;
+  z-index: 15;
+}
+
+.shine-overlay.active {
+  opacity: 1;
+}
+
+/* ── 3D Shape Utility Styles ───────────────────────────── */
+
+.shape-3d {
+  position: absolute;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.shape-wireframe {
+  border: 1px solid;
+  background: transparent;
+}
+
+.shape-glass {
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── 3D Perspective Container ──────────────────────────── */
+
+.perspective-container {
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}

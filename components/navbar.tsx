@@ -47,8 +47,8 @@ export default function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-            ? "backdrop-blur-md bg-black/40 border-b border-white/10"
-            : "bg-transparent border-b border-transparent"
+          ? "backdrop-blur-md bg-black/40 border-b border-white/10"
+          : "bg-transparent border-b border-transparent"
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
@@ -67,88 +67,72 @@ export default function Navbar() {
           </motion.a>
 
           {/* Desktop horizontal nav — visible only when NOT scrolled */}
-          <AnimatePresence>
-            {!isScrolled && (
-              <motion.nav
-                key="desktop-nav"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
-                className="hidden md:flex items-center gap-8"
+          <nav
+            className={`hidden md:flex items-center gap-8 ml-auto transition-all duration-300 ${isScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
+              }`}
+          >
+            {navItems.map((item) => (
+              <button
+                key={item.href}
+                onClick={() => scrollToSection(item.href)}
+                className="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group cursor-pointer"
               >
-                {navItems.map((item) => (
-                  <button
-                    key={item.href}
-                    onClick={() => scrollToSection(item.href)}
-                    className="text-gray-300 hover:text-white font-medium transition-colors duration-300 relative group cursor-pointer"
-                  >
-                    {item.label}
-                    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-500 group-hover:w-full transition-all duration-300" />
-                  </button>
-                ))}
-              </motion.nav>
-            )}
-          </AnimatePresence>
+                {item.label}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-500 group-hover:w-full transition-all duration-300" />
+              </button>
+            ))}
+          </nav>
 
-          {/* Animated hamburger — appears when scrolled, always visible */}
-          <AnimatePresence>
+          {/* Animated hamburger — always in DOM, toggled via CSS */}
+          <button
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            className={`absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-xl cursor-pointer border border-white/20 text-white transition-all duration-500 ${isScrolled ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-75 -rotate-90 pointer-events-none"
+              }`}
+            style={{
+              background: isMenuOpen
+                ? "linear-gradient(135deg, #6366f1, #a855f7)"
+                : "linear-gradient(135deg, #3b82f6, #8b5cf6)",
+              boxShadow: isMenuOpen
+                ? "0 0 20px rgba(168,85,247,0.6), 0 0 40px rgba(99,102,241,0.3)"
+                : "0 0 16px rgba(99,102,241,0.5), 0 0 32px rgba(59,130,246,0.2)",
+            }}
+          >
+            {/* Pulsing ring animation */}
             {isScrolled && (
-              <motion.button
-                key="hamburger"
-                initial={{ opacity: 0, scale: 0.7, rotate: -90 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.7, rotate: -90 }}
-                transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                onClick={() => setIsMenuOpen((prev) => !prev)}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.92 }}
-                aria-label="Toggle menu"
-                className="relative inline-flex items-center justify-center w-11 h-11 rounded-xl cursor-pointer border border-white/20 text-white transition-all"
+              <motion.span
+                className="absolute inset-0 rounded-xl"
+                animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 style={{
-                  background: isMenuOpen
-                    ? "linear-gradient(135deg, #6366f1, #a855f7)"
-                    : "linear-gradient(135deg, #3b82f6, #8b5cf6)",
-                  boxShadow: isMenuOpen
-                    ? "0 0 20px rgba(168,85,247,0.6), 0 0 40px rgba(99,102,241,0.3)"
-                    : "0 0 16px rgba(99,102,241,0.5), 0 0 32px rgba(59,130,246,0.2)",
+                  border: "2px solid rgba(139,92,246,0.7)",
                 }}
-              >
-                {/* Pulsing ring animation */}
-                <motion.span
-                  className="absolute inset-0 rounded-xl"
-                  animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  style={{
-                    border: "2px solid rgba(139,92,246,0.7)",
-                  }}
-                />
-                <AnimatePresence mode="wait" initial={false}>
-                  {isMenuOpen ? (
-                    <motion.span
-                      key="close"
-                      initial={{ rotate: -90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                    >
-                      <X size={22} />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="open"
-                      initial={{ rotate: 90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                    >
-                      <Menu size={22} />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </motion.button>
+              />
             )}
-          </AnimatePresence>
+            <AnimatePresence mode="wait" initial={false}>
+              {isMenuOpen ? (
+                <motion.span
+                  key="close"
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <X size={22} />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="open"
+                  initial={{ rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <Menu size={22} />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
         </div>
       </motion.header>
 
